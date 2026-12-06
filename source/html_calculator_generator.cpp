@@ -295,12 +295,25 @@ int main() {
     });
 
     window.addEventListener("keydown", (event) => {
-      if (/^[0-9]$/.test(event.key)) inputDigit(event.key);
-      else if (event.key === ".") inputDecimal();
-      else if (["+", "-", "*", "/"].includes(event.key)) chooseOperator(event.key);
-      else if (event.key === "Enter" || event.key === "=") equals();
+      if (/^[0-9]$/.test(event.key)) {
+        event.preventDefault();
+        inputDigit(event.key);
+      }
+      else if (event.key === ".") {
+        event.preventDefault();
+        inputDecimal();
+      }
+      else if (["+", "-", "*", "/"].includes(event.key)) {
+        event.preventDefault();
+        chooseOperator(event.key);
+      }
+      else if (event.key === "Enter" || event.key === "=") {
+        event.preventDefault();
+        equals();
+      }
       else if (event.key === "Escape") resetAll();
       else if (event.key === "Backspace") {
+        event.preventDefault();
         if (!waitingForOperand && current !== "错误") {
           current = current.length > 1 ? current.slice(0, -1) : "0";
           render();
