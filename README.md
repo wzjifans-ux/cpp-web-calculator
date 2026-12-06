@@ -4,7 +4,7 @@
 
 ## 在线使用
 
-打开 GitHub Pages 地址即可使用计算器。
+打开 [C++ 网页计算器](https://wzjifans-ux.github.io/cpp-web-calculator/) 即可使用。
 
 ## 功能
 
